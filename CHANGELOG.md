@@ -4,6 +4,7 @@
 
 ### Added
 
+- Free cutover checklists in `checklists/`: DNS cutover, redirect-loop troubleshooting, and SEO parity. No service offer in those files.
 - `header-added` (info) when the new origin sends a hardening header the old origin did not: `content-security-policy`, `referrer-policy`, `x-frame-options`, `x-content-type-options`, `permissions-policy`, or `strict-transport-security`. `x-robots-tag` is not in that list. Adding `noindex` or `none` is an error. Reports count info. Info does not fail the process, including with `--fail-on-warn`.
 - The default header allowlist includes `x-content-type-options` and `permissions-policy`.
 - `--fail-on-warn` is the same exit rule as `--fail-on warn`. `--headers` rejects `set-cookie`, `authorization`, `cookie`, `proxy-authorization`, and `x-api-key`.

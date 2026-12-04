@@ -6,6 +6,14 @@ The project home is [AIKitLLC/cf-migration-toolkit-public](https://github.com/AI
 
 License: [MIT](LICENSE)
 
+## Free cutover checklists
+
+Step-by-step checks you can run yourself with a browser and `curl`. They describe risks and test commands. They do not promise uptime, rankings, or speed, and they do not sell a service.
+
+- [Before and after a DNS cutover](checklists/CHECK-CUTOVER.md)
+- [Fixing ERR_TOO_MANY_REDIRECTS](checklists/CHECK-REDIRECT-LOOP.md)
+- [Keeping search signals when you change host](checklists/CHECK-SEO-PARITY.md)
+
 ## Need a second pair of eyes? Audit A
 
 Want us to run the parity check on your migration and explain the findings? **Audit A** is a fixed-price migration audit from AI Kit LLC.
