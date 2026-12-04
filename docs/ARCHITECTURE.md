@@ -54,7 +54,7 @@ Sitemap XML is read by a small `<loc>` extractor (comments stripped, CDATA and t
 
 ### fetcher
 
-`PoliteFetcher` implements `PageReader`. Defaults: concurrency 4, timeout 10 seconds, 2 retries, user agent `cfmt-verify/0.1 (+https://github.com/AIKitLLC/cf-migration-toolkit; parity verifier)`.
+`PoliteFetcher` implements `PageReader`. Defaults: concurrency 4, timeout 10 seconds, 2 retries, user agent `cfmt-verify/0.1 (+https://github.com/AIKitLLC/cf-migration-toolkit-public; parity verifier)`.
 
 A live run gives that reader an undici `Agent` whose connect hook resolves the host and continues only when every answer is global unicast (`ipaddr.js` `range() === 'unicast'`). A caller-supplied connect function is wrapped by that check. The socket is opened to that address, including on redirect hops, sitemap fetches, and crawl steps. `ParityVerifier` refuses `source: 'live'` unless the reader can install the guard, and a blocked connection does not build an E2 report. Fixture runs leave the guard off so the local servers stay reachable.
 
