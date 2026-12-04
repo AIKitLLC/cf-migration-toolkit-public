@@ -13,6 +13,7 @@
 
 ### Changed
 
+- The default verify user agent now links to the public repository.
 - Published files in `evidence/live/` may replace host and site identifiers after capture. Findings stay unedited.
 - `content-type` is compared as a parsed media type. `text/html` and `text/html; charset=utf-8` match. Content-Type on a 3xx response is ignored.
 - The D1 fixture HSTS value is `max-age=31536000; includeSubDomains`. `preload` is omitted.
