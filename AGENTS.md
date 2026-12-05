@@ -39,3 +39,11 @@ pnpm rollback:d1
 | Report shape | `src/reporters/` and `src/domain/build-report.ts` |
 | Redirect syntax | `src/redirects/` |
 | The local 301-vs-302 servers | `src/demo/` |
+
+## Review doctrine
+
+Pull-request review follows the public ArcadeAttest review loop (https://github.com/arcade-red-team/arcade-attest, MIT License, Copyright (c) 2026 Tony Nguyen), pinned at commit `1ee3049faa6b3b6dfc5f5cf1cab5ad0d32006964`. The analyzer is arcade-agent (https://github.com/arcade-agent/arcade-agent, MIT License, Copyright (c) 2026 Duc Le). This repository runs a report-only, hash-locked `arcade-agent==0.4.2` install in `.github/workflows/architecture.yml`; the newest released version is v0.4.2 (`2d26423c085b1e9e7cc678bdbc393c31a64b6240`).
+
+The verdict is `pass`, `warn`, or `block`. Every claim must map to evidence: a test name, an artifact field, or a commit SHA. No LLM judge. Agents may open pull requests; they never merge. The owner merges. This repository does not run a blocking doctrine workflow and does not use ArcadeAttest's on-chain or EAS features.
+
+The organization-wide wording for the same review doctrine is kept in the public AIKitLLC/.github repository (https://github.com/AIKitLLC/.github). Prefer `AGENTS.md` on that repository's default branch when the file is present. This file adds repository-specific rules and wins on conflict.
