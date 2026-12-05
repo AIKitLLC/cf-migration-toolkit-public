@@ -1,15 +1,18 @@
 name: CI
 
-# AI Kit rule (2026-10-28): no automatic CI to save compute. Agents verify with
-# local test/build; run this by hand from Actions > Run workflow when needed.
+# AI Kit rule (2026-10-28): no automatic CI for internal work to save compute.
+# External (fork) PRs get CI automatically so the contributor review SLA has evidence.
+# CONTRIB-PR-REVIEW (Tony, 2026-12-05).
 on:
   workflow_dispatch:
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
   verify:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
