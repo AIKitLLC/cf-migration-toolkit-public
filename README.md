@@ -162,6 +162,12 @@ Publish the `report.json` and `report.md` artifacts from that job. This package 
 
 `examples/d1-netlify-static-faq/` is a fictional static FAQ moved from a Netlify-style source to a Workers static-assets config. `pnpm build:d1` builds the Astro site and runs `cfmt convert`. `pnpm verify:d1` compares a local Netlify-style server with `wrangler dev --local` and writes a fixture parity report. Nothing in that flow deploys or calls Netlify.
 
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and the rules for tests and generated files.
+
+
 ## Layout
 
 `docs/ARCHITECTURE.md` describes the module boundaries. `docs/CONVERTER.md` records the status-code choices and the rules that stay unsupported. `AGENTS.md` is the note for the next session.
