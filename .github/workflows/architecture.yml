@@ -4,10 +4,12 @@
 # Read-only permissions: the job logs the report and does not comment or upload artifacts.
 name: Architecture
 
-# AI Kit rule (2026-10-28): no automatic CI to save compute. Agents verify with
-# local test/build; run this by hand from Actions > Run workflow when needed.
+# AI Kit rule (2026-10-28): no automatic CI for internal work to save compute.
+# External (fork) PRs get CI automatically so the contributor review SLA has evidence.
+# CONTRIB-PR-REVIEW (Tony, 2026-12-05).
 on:
   workflow_dispatch:
+  pull_request:
 
 # No default token scopes; the job below grants only what it needs.
 permissions: {}
@@ -15,6 +17,7 @@ permissions: {}
 jobs:
   analyze:
     name: arcade-agent
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     continue-on-error: true
