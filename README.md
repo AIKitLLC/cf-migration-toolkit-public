@@ -84,7 +84,7 @@ Pass any mix of these:
 | `--concurrency` | `4` |
 | `--timeout` | `10000` milliseconds per request |
 | `--retries` | `2` retries after a network error. HTTP status codes are not retried. |
-| `--user-agent` | `cfmt-verify/0.1 (+https://github.com/AIKitLLC/cf-migration-toolkit; parity verifier)` |
+| `--user-agent` | `cfmt-verify/0.1 (+https://github.com/AIKitLLC/cf-migration-toolkit-public; parity verifier)` |
 | `--json <file>` | Write the JSON report |
 | `--md <file>` | Write the Markdown report |
 | `--fail-on warn` | Exit 1 when any warning is present |
