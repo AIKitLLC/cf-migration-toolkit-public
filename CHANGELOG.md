@@ -4,6 +4,7 @@
 
 ### Added
 
+- `Live verify` workflow (`.github/workflows/live-verify.yml`): runs `cfmt verify --source live` on a GitHub-hosted runner through `workflow_dispatch` (inputs `old_url`, `new_url`, default `https://ai-kit.net`) or a weekly schedule, and uploads the JSON and Markdown report as an artifact. Read-only permissions, no secrets.
 - Free cutover checklists in `checklists/`: DNS cutover, redirect-loop troubleshooting, and SEO parity. No service offer in those files.
 - `header-added` (info) when the new origin sends a hardening header the old origin did not: `content-security-policy`, `referrer-policy`, `x-frame-options`, `x-content-type-options`, `permissions-policy`, or `strict-transport-security`. `x-robots-tag` is not in that list. Adding `noindex` or `none` is an error. Reports count info. Info does not fail the process, including with `--fail-on-warn`.
 - The default header allowlist includes `x-content-type-options` and `permissions-policy`.
