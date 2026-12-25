@@ -138,7 +138,13 @@ Tests talk only to local servers and in-memory readers. They do not call third-p
 
 ## CI
 
-`.github/workflows/ci.yml` runs install, lint, typecheck, and test on `pull_request` and `push`. A deploy-time parity check looks like this:
+Run `pnpm lint && pnpm typecheck && pnpm test` locally before opening a pull request.
+
+The [CI workflow](.github/workflows/ci.yml) runs its `verify` job on pull requests from forks and on manual runs (`workflow_dispatch`). Pushes do not trigger CI, and pull requests from branches in this repository skip the job.
+
+The job installs dependencies with `pnpm install --frozen-lockfile`, then runs `pnpm lint`, `pnpm typecheck`, `pnpm build:d1` and `pnpm test` in order.
+
+A deploy-time parity check looks like this:
 
 ```yaml
 - name: Install
